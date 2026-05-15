@@ -1,25 +1,33 @@
 from __future__ import annotations
 
 import json
+import re
 
 from typer.testing import CliRunner
 
 from phalanx.cli import app
+
+ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
+
+
+def plain(text: str) -> str:
+    return ANSI_RE.sub("", text)
 
 
 def test_cli_help_smoke() -> None:
     result = CliRunner().invoke(app, ["--help"])
 
     assert result.exit_code == 0
-    assert "scan" in result.output
-    assert "quick" in result.output
+    output = plain(result.output)
+    assert "scan" in output
+    assert "quick" in output
 
 
 def test_scan_help_smoke() -> None:
     result = CliRunner().invoke(app, ["scan", "--help"])
 
     assert result.exit_code == 0
-    assert "--config" in result.output
+    assert "YAML configuration" in plain(result.output)
 
 
 def test_version_smoke() -> None:
