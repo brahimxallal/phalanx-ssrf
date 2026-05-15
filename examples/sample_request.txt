@@ -1,0 +1,7 @@
+POST /preview HTTP/1.1
+Host: target.example
+User-Agent: Phalanx-Lab
+Content-Type: application/x-www-form-urlencoded
+Cookie: session=replace-with-authorized-lab-cookie
+
+article_url=SSRF

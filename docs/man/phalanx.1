@@ -1,0 +1,36 @@
+.TH PHALANX 1 "May 2026" "phalanx 1.0.0" "User Commands"
+.SH NAME
+phalanx \- authorized SSRF assessment toolkit
+.SH SYNOPSIS
+.B phalanx
+[\fB--version\fR] COMMAND [ARGS]...
+.SH DESCRIPTION
+Phalanx is a command-line toolkit for authorized SSRF testing in controlled lab,
+internal assessment, and bug-bounty environments.
+.SH COMMANDS
+.TP
+.B doctor
+Print environment diagnostics.
+.TP
+.B init
+Create a starter YAML scan configuration.
+.TP
+.B modules
+List built-in modules.
+.TP
+.B validate-config
+Validate scan configuration without sending requests.
+.TP
+.B scan
+Run enabled modules against configured request templates.
+.TP
+.B quick
+Send a single quick probe against a URL containing the SSRF placeholder.
+.SH EXAMPLES
+.nf
+phalanx init --output config.yaml
+phalanx validate-config --config config.yaml
+phalanx scan --config config.yaml --module port_scan --output reports/scan.json
+.fi
+.SH AUTHOR
+Brahim Allal

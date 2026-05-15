@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "phalanx-ssrf"
+version = "1.0.0"
+description = "Advanced SSRF exploitation framework for CVE-2020-28168 and beyond"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Brahim Allal"},
+]
+keywords = ["ssrf", "kali", "security", "pentest", "bug-bounty"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Typing :: Typed",
+]
+dependencies = [
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "httpx>=0.27.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "pyyaml>=6.0",
+    "structlog>=24.0.0",
+    "uvicorn>=0.29.0",
+    "starlette>=0.37.0",
+    "pyngrok>=7.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "build>=1.2.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-httpx>=0.30.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+    "types-PyYAML>=6.0.12",
+]
+
+[project.scripts]
+phalanx = "phalanx.cli:app"
+phalanx-ssrf = "phalanx.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/brahimxallal/phalanx-ssrf"
+Issues = "https://github.com/brahimxallal/phalanx-ssrf/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/phalanx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true

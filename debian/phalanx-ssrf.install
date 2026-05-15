@@ -1,0 +1,2 @@
+config.example.yaml usr/share/doc/phalanx-ssrf/examples/
+docs/man/phalanx.1 usr/share/man/man1/

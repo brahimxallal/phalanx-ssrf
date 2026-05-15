@@ -1,0 +1,22 @@
+Source: phalanx-ssrf
+Section: net
+Priority: optional
+Maintainer: Brahim Allal <brahimxallal@users.noreply.github.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-hatchling,
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/brahimxallal/phalanx-ssrf
+
+Package: phalanx-ssrf
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Description: authorized SSRF assessment toolkit
+ Phalanx is a command-line toolkit for authorized SSRF testing in controlled
+ lab, internal assessment, and bug-bounty environments.

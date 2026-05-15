@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a reproducible problem in Phalanx
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Steps, config shape, and command used. Do not include secrets.
+      placeholder: |
+        phalanx validate-config --config config.yaml
+        phalanx scan --config config.yaml
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Paste `phalanx doctor` output.
+    validations:
+      required: true

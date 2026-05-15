@@ -1,0 +1,54 @@
+phalanx-ssrf/
++-- pyproject.toml
++-- README.md
++-- LICENSE
++-- CHANGELOG.md
++-- SECURITY.md
++-- .gitignore
++-- Makefile
++-- config.example.yaml
++-- debian/                         # Kali/Debian packaging skeleton
++-- docs/
+|   +-- kali.md
+|   +-- operations.md
+|   +-- man/
+|       +-- phalanx.1
++-- scripts/
+|   +-- kali-install.sh
++-- src/
+|   +-- phalanx/
+|       +-- __init__.py
+|       +-- __main__.py
+|       +-- cli.py                  # Typer-based CLI
+|       +-- config.py               # Pydantic configuration models
+|       +-- defaults.py             # Built-in starter config
+|       +-- core/
+|       |   +-- __init__.py
+|       |   +-- engine.py           # Main exploitation orchestrator
+|       |   +-- request_template.py # Raw HTTP request parser
+|       |   +-- payload.py          # Payload builder + redirect URL logic
+|       |   +-- exceptions.py       # Custom exception hierarchy
+|       |   +-- redirect_server.py  # Built-in redirect server for pivoting
+|       |   +-- results.py          # Findings and report rendering
+|       +-- modules/
+|       |   +-- __init__.py
+|       |   +-- base.py             # Abstract base module
+|       |   +-- port_scan.py
+|       |   +-- file_read.py
+|       |   +-- metadata.py         # Cloud metadata
+|       |   +-- cookie_replay.py    # Session replay
+|       +-- utils/
+|           +-- __init__.py
+|           +-- logging.py          # Structured JSON logging
+|           +-- network.py          # ngrok integration
++-- tests/                          # Unit + integration tests
+|   +-- test_cli.py
+|   +-- test_config.py
+|   +-- test_engine.py
+|   +-- test_payload.py
+|   +-- test_redirect_server.py
+|   +-- test_request_template.py
+|   +-- test_results.py
++-- examples/
+    +-- sample_request.txt          # Raw HTTP request example
+    +-- scan_profile.yaml           # Preconfigured scan profile

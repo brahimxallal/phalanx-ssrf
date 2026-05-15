@@ -1,0 +1,5 @@
+phalanx-ssrf (1.0.0-1) unstable; urgency=medium
+
+  * Initial Kali/Debian packaging skeleton.
+
+ -- Brahim Allal <brahimxallal@users.noreply.github.com>  Fri, 15 May 2026 23:20:00 +0100
